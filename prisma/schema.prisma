@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Blog {
+  id         Int       @id @default(autoincrement())
+  title      String
+  content    String
+  categoryId Int?
+  category   Category? @relation(fields: [categoryId], references: [id])
+  Comments   Comment[]
+}
+
+model Comment {
+  id      Int    @id @default(autoincrement())
+  message String
+  blogId  Int
+  blog    Blog   @relation(fields: [blogId], references: [id])
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  slug  String @unique
+  blogs Blog[]
+}
